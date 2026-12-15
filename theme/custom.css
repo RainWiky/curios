@@ -1,5 +1,78 @@
-/* 探奇 · Scholia —— 现实主义、丝滑过渡的主题定制 */
+/* ============================================================
+   探奇 · Scholia —— 可爱易读 + 护眼豆沙绿主题
+   字体：霞鹜文楷（正文）/ 站酷快乐体（标题），
+        网络不可用时回退到系统幼圆（Windows 自带，零依赖）。
+   ============================================================ */
 
+/* 网络字体：加载失败自动回退，不阻塞渲染 */
+@import url("https://cdn.jsdelivr.net/fontsource/fonts/lxgw-wenkai@latest/chinese-simplified-400-normal.css");
+@import url("https://cdn.jsdelivr.net/fontsource/fonts/zcool-kuaile@latest/chinese-simplified-400-normal.css");
+
+/* ---------- 护眼豆沙绿（浅色主题，mdBook 默认 light） ---------- */
+:root {
+  --bg: #c7edcc;              /* 主背景：豆沙绿 */
+  --content-bg: #c9eed0;      /* 正文区 */
+  --fg: #2c4a38;              /* 墨绿文字，柔和对比 */
+  --sidebar-bg: #b6e2c0;      /* 侧栏稍深 */
+  --sidebar-fg: #2c4a38;
+  --sidebar-active: #2e7d54;  /* 侧栏选中项 */
+  --sidebar-spacer: #b6e2c0;
+  --links: #1b6e48;
+  --icons: #3c6a50;
+  --icons-hover: #1b6e48;
+  --inline-code-color: #2c4a38;
+  --scrollbar: #9ccba9;
+  --theme-popup-bg: #b6e2c0;
+  --theme-popup-border: #9ccba9;
+  --theme-hover: #bfe4c8;
+  --quote-bg: #bddfc7;
+  --quote-border: #9ccba9;
+  --table-border-color: #a2cfae;
+  --table-header-bg: #a8d6b4;
+  --table-alternate-bg: #c0e3c9;
+  --searchbar-border-color: #9ccba9;
+  --searchbar-bg: #c9eed0;
+  --searchbar-fg: #2c4a38;
+  --searchbar-shadow-color: #9ccba9;
+  --searchresults-header-fg: #3c6a50;
+  --searchresults-border-color: #a2cfae;
+  --searchresults-li-bg: #c0e3c9;
+  --search-mark-bg: #a8d6b4;
+}
+
+/* ---------- 深绿护眼（暗色主题） ---------- */
+body.dark {
+  --bg: #16241c;
+  --content-bg: #18281f;
+  --fg: #d9e8de;
+  --sidebar-bg: #1b2d23;
+  --sidebar-fg: #cfe2d5;
+  --sidebar-active: #5fbf8b;
+  --sidebar-spacer: #1b2d23;
+  --links: #7cd3a3;
+  --icons: #8fbfa2;
+  --icons-hover: #7cd3a3;
+  --inline-code-color: #d9e8de;
+  --scrollbar: #33503e;
+  --theme-popup-bg: #1b2d23;
+  --theme-popup-border: #33503e;
+  --theme-hover: #22392b;
+  --quote-bg: #1e3326;
+  --quote-border: #33503e;
+  --table-border-color: #33503e;
+  --table-header-bg: #22392b;
+  --table-alternate-bg: #1b2d23;
+  --searchbar-border-color: #33503e;
+  --searchbar-bg: #1b2d23;
+  --searchbar-fg: #d9e8de;
+  --searchbar-shadow-color: #33503e;
+  --searchresults-header-fg: #8fbfa2;
+  --searchresults-border-color: #33503e;
+  --searchresults-li-bg: #22392b;
+  --search-mark-bg: #2e7d54;
+}
+
+/* ---------- 平滑主题过渡 ---------- */
 html {
   scroll-behavior: smooth;
 }
@@ -10,26 +83,37 @@ body,
   transition: background-color 0.35s ease, color 0.35s ease;
 }
 
-/* 学术感排版：正文衬线，标题保持层级清晰 */
+/* ---------- 可爱易读字体 ----------
+   正文：霞鹜文楷 → 幼圆 → 圆体 → 微软雅黑
+   标题：站酷快乐体 → 幼圆 → 圆体 → 微软雅黑
+   （Windows 自带幼圆 YouYuan：圆润可爱，零网络依赖） */
 body {
-  font-family: "Source Han Serif SC", "Noto Serif SC", "Songti SC", SimSun,
-    Georgia, serif;
-  line-height: 1.85;
+  font-family: "LXGW WenKai", "YouYuan", "Yuanti SC", "Microsoft YaHei",
+    system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.9;
 }
 
-h1, h2, h3, h4,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
 .menu-title,
 .sidebar .sidebar-scrollbox {
-  font-family: "Source Han Sans SC", "Noto Sans SC", "PingFang SC",
+  font-family: "ZCOOL KuaiLe", "LXGW WenKai", "YouYuan", "Yuanti SC",
     "Microsoft YaHei", system-ui, sans-serif;
 }
 
-h1, h2, h3 {
-  letter-spacing: 0.01em;
+h1,
+h2,
+h3 {
+  letter-spacing: 0.02em;
   scroll-margin-top: 3.5rem;
 }
 
-/* 链接：下划线由左向右生长，克制而顺滑 */
+/* ---------- 链接：下划线由左向右生长 ---------- */
 .content a {
   text-decoration: none;
   background-image: linear-gradient(currentColor, currentColor);
@@ -44,18 +128,22 @@ h1, h2, h3 {
   background-size: 100% 1px;
 }
 
-/* 摘要与来源块：安静的灰底，不做装饰 */
+/* ---------- 引用与来源块：柔绿底，圆角更可爱 ---------- */
 .content blockquote {
-  border-left: 3px solid var(--quote-border, #b0b0b0);
-  background: color-mix(in srgb, var(--bg) 92%, var(--fg) 8%);
-  border-radius: 0 6px 6px 0;
+  border-left: 3px solid var(--quote-border);
+  background: var(--quote-bg);
+  border-radius: 0 10px 10px 0;
   padding: 0.6em 1em;
   transition: background-color 0.35s ease;
 }
 
-/* 表格：细线、悬停微亮 */
+/* ---------- 表格：细线、圆角、悬停微亮 ---------- */
 .content table {
   border-collapse: collapse;
+}
+
+.content table th {
+  border-radius: 0;
 }
 
 .content table td,
@@ -64,10 +152,10 @@ h1, h2, h3 {
 }
 
 .content table tbody tr:hover td {
-  background: color-mix(in srgb, var(--bg) 94%, var(--fg) 6%);
+  background: color-mix(in srgb, var(--table-alternate-bg) 70%, var(--fg) 6%);
 }
 
-/* 进入视口时的浮现：位移小、曲线缓，避免表演感 */
+/* ---------- 进入视口浮现：位移小、曲线缓 ---------- */
 .fade-in {
   opacity: 0;
   transform: translateY(10px);
@@ -80,26 +168,26 @@ h1, h2, h3 {
   transform: none;
 }
 
-/* 阅读进度：顶部 2px 细线 */
+/* ---------- 阅读进度：顶部 2px 细线 ---------- */
 #scholia-progress {
   position: fixed;
   top: 0;
   left: 0;
   height: 2px;
   width: 0;
-  background: var(--links, #4183c4);
+  background: var(--links);
   opacity: 0.75;
   z-index: 100;
   transition: width 0.12s linear;
 }
 
-/* 代码块保持等宽与原有底色，仅加圆角过渡 */
+/* ---------- 代码块圆角 ---------- */
 .content pre {
-  border-radius: 6px;
+  border-radius: 10px;
   transition: background-color 0.35s ease;
 }
 
-/* 尊重减少动态偏好：一切动画归零 */
+/* ---------- 尊重减少动态偏好 ---------- */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
