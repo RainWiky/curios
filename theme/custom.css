@@ -1,0 +1,118 @@
+/* 探奇 · Scholia —— 现实主义、丝滑过渡的主题定制 */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body,
+.sidebar,
+.page-wrapper {
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+/* 学术感排版：正文衬线，标题保持层级清晰 */
+body {
+  font-family: "Source Han Serif SC", "Noto Serif SC", "Songti SC", SimSun,
+    Georgia, serif;
+  line-height: 1.85;
+}
+
+h1, h2, h3, h4,
+.menu-title,
+.sidebar .sidebar-scrollbox {
+  font-family: "Source Han Sans SC", "Noto Sans SC", "PingFang SC",
+    "Microsoft YaHei", system-ui, sans-serif;
+}
+
+h1, h2, h3 {
+  letter-spacing: 0.01em;
+  scroll-margin-top: 3.5rem;
+}
+
+/* 链接：下划线由左向右生长，克制而顺滑 */
+.content a {
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.content a:hover,
+.content a:focus {
+  background-size: 100% 1px;
+}
+
+/* 摘要与来源块：安静的灰底，不做装饰 */
+.content blockquote {
+  border-left: 3px solid var(--quote-border, #b0b0b0);
+  background: color-mix(in srgb, var(--bg) 92%, var(--fg) 8%);
+  border-radius: 0 6px 6px 0;
+  padding: 0.6em 1em;
+  transition: background-color 0.35s ease;
+}
+
+/* 表格：细线、悬停微亮 */
+.content table {
+  border-collapse: collapse;
+}
+
+.content table td,
+.content table th {
+  transition: background-color 0.25s ease;
+}
+
+.content table tbody tr:hover td {
+  background: color-mix(in srgb, var(--bg) 94%, var(--fg) 6%);
+}
+
+/* 进入视口时的浮现：位移小、曲线缓，避免表演感 */
+.fade-in {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.fade-in.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* 阅读进度：顶部 2px 细线 */
+#scholia-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 0;
+  background: var(--links, #4183c4);
+  opacity: 0.75;
+  z-index: 100;
+  transition: width 0.12s linear;
+}
+
+/* 代码块保持等宽与原有底色，仅加圆角过渡 */
+.content pre {
+  border-radius: 6px;
+  transition: background-color 0.35s ease;
+}
+
+/* 尊重减少动态偏好：一切动画归零 */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .fade-in {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  #scholia-progress {
+    transition: none;
+  }
+  .content a {
+    transition: none;
+  }
+}
