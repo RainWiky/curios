@@ -187,6 +187,33 @@ h3 {
   transition: background-color 0.35s ease;
 }
 
+/* ---------- 咖啡赞助小卡片 ---------- */
+.buy-coffee {
+  margin: 3em 0 1.5em;
+  padding: 1.1em 1.4em;
+  border: 1.5px dashed var(--quote-border);
+  border-radius: 14px;
+  background: var(--quote-bg);
+  text-align: center;
+  font-family: "ZCOOL KuaiLe", "LXGW WenKai", "YouYuan", "Yuanti SC",
+    "Microsoft YaHei", sans-serif;
+  transition: background-color 0.35s ease, border-color 0.35s ease;
+}
+
+.buy-coffee .coffee-line {
+  display: block;
+  font-size: 1.05em;
+  color: var(--fg);
+  letter-spacing: 0.04em;
+}
+
+.buy-coffee .coffee-thanks {
+  display: block;
+  margin-top: 0.4em;
+  font-size: 0.95em;
+  color: var(--icons);
+}
+
 /* ---------- 尊重减少动态偏好 ---------- */
 @media (prefers-reduced-motion: reduce) {
   html {

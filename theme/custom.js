@@ -51,6 +51,26 @@
 
   observe(document);
 
+  /* 咖啡赞助卡片：每页正文末尾注入，收款码位置换成一句话 */
+  function injectCoffeeCard() {
+    var content = document.getElementById("content");
+    if (!content || content.querySelector(".buy-coffee")) {
+      return;
+    }
+    var card = document.createElement("div");
+    card.className = "buy-coffee";
+    var line = document.createElement("span");
+    line.className = "coffee-line";
+    line.textContent = "buy me a cup of coffee";
+    var thanks = document.createElement("span");
+    thanks.className = "coffee-thanks";
+    thanks.textContent = "thank u  have a nice day";
+    card.appendChild(line);
+    card.appendChild(thanks);
+    content.appendChild(card);
+  }
+  injectCoffeeCard();
+
   /* mdBook 翻页为局部替换：监听 #content 子树变化后补挂观察 */
   var content = document.getElementById("content");
   if (content && "MutationObserver" in window) {
@@ -59,6 +79,7 @@
       clearTimeout(timer);
       timer = setTimeout(function () {
         observe(content);
+        injectCoffeeCard();
         updateBar();
       }, 80);
     });
