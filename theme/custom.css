@@ -1,5 +1,5 @@
 /* ============================================================
-   探奇 · Scholia —— 可爱易读 + 护眼豆沙绿主题
+   探奇 · Scholia —— 可爱易读 + 阅读黄（羊皮纸米黄）主题
    字体：霞鹜文楷（正文）/ 站酷快乐体（标题），
         网络不可用时回退到系统幼圆（Windows 自带，零依赖）。
    ============================================================ */
@@ -8,68 +8,68 @@
 @import url("https://cdn.jsdelivr.net/fontsource/fonts/lxgw-wenkai@latest/chinese-simplified-400-normal.css");
 @import url("https://cdn.jsdelivr.net/fontsource/fonts/zcool-kuaile@latest/chinese-simplified-400-normal.css");
 
-/* ---------- 护眼豆沙绿（浅色主题，mdBook 默认 light） ---------- */
+/* ---------- 阅读黄（羊皮纸米黄，浅色主题默认 light） ---------- */
 :root {
-  --bg: #c7edcc;              /* 主背景：豆沙绿 */
-  --content-bg: #c9eed0;      /* 正文区 */
-  --fg: #2c4a38;              /* 墨绿文字，柔和对比 */
-  --sidebar-bg: #b6e2c0;      /* 侧栏稍深 */
-  --sidebar-fg: #2c4a38;
-  --sidebar-active: #2e7d54;  /* 侧栏选中项 */
-  --sidebar-spacer: #b6e2c0;
-  --links: #1b6e48;
-  --icons: #3c6a50;
-  --icons-hover: #1b6e48;
-  --inline-code-color: #2c4a38;
-  --scrollbar: #9ccba9;
-  --theme-popup-bg: #b6e2c0;
-  --theme-popup-border: #9ccba9;
-  --theme-hover: #bfe4c8;
-  --quote-bg: #bddfc7;
-  --quote-border: #9ccba9;
-  --table-border-color: #a2cfae;
-  --table-header-bg: #a8d6b4;
-  --table-alternate-bg: #c0e3c9;
-  --searchbar-border-color: #9ccba9;
-  --searchbar-bg: #c9eed0;
-  --searchbar-fg: #2c4a38;
-  --searchbar-shadow-color: #9ccba9;
-  --searchresults-header-fg: #3c6a50;
-  --searchresults-border-color: #a2cfae;
-  --searchresults-li-bg: #c0e3c9;
-  --search-mark-bg: #a8d6b4;
+  --bg: #f6efdd;              /* 主背景：米黄 */
+  --content-bg: #f8f2e4;      /* 正文区 */
+  --fg: #4a4033;              /* 深棕文字，柔和对比 */
+  --sidebar-bg: #efe6ce;      /* 侧栏稍深 */
+  --sidebar-fg: #4a4033;
+  --sidebar-active: #b0893c;  /* 侧栏选中项 */
+  --sidebar-spacer: #efe6ce;
+  --links: #9c6b1e;
+  --icons: #8a7555;
+  --icons-hover: #9c6b1e;
+  --inline-code-color: #4a4033;
+  --scrollbar: #d8c9a8;
+  --theme-popup-bg: #efe6ce;
+  --theme-popup-border: #d8c9a8;
+  --theme-hover: #f0e7d2;
+  --quote-bg: #f0e8d3;
+  --quote-border: #d8c9a8;
+  --table-border-color: #decfae;
+  --table-header-bg: #eadfc0;
+  --table-alternate-bg: #f2ead6;
+  --searchbar-border-color: #d8c9a8;
+  --searchbar-bg: #f8f2e4;
+  --searchbar-fg: #4a4033;
+  --searchbar-shadow-color: #d8c9a8;
+  --searchresults-header-fg: #8a7555;
+  --searchresults-border-color: #decfae;
+  --searchresults-li-bg: #f2ead6;
+  --search-mark-bg: #eadfc0;
 }
 
-/* ---------- 深绿护眼（暗色主题） ---------- */
+/* ---------- 深夜暖棕（暗色主题） ---------- */
 body.dark {
-  --bg: #16241c;
-  --content-bg: #18281f;
-  --fg: #d9e8de;
-  --sidebar-bg: #1b2d23;
-  --sidebar-fg: #cfe2d5;
-  --sidebar-active: #5fbf8b;
-  --sidebar-spacer: #1b2d23;
-  --links: #7cd3a3;
-  --icons: #8fbfa2;
-  --icons-hover: #7cd3a3;
-  --inline-code-color: #d9e8de;
-  --scrollbar: #33503e;
-  --theme-popup-bg: #1b2d23;
-  --theme-popup-border: #33503e;
-  --theme-hover: #22392b;
-  --quote-bg: #1e3326;
-  --quote-border: #33503e;
-  --table-border-color: #33503e;
-  --table-header-bg: #22392b;
-  --table-alternate-bg: #1b2d23;
-  --searchbar-border-color: #33503e;
-  --searchbar-bg: #1b2d23;
-  --searchbar-fg: #d9e8de;
-  --searchbar-shadow-color: #33503e;
-  --searchresults-header-fg: #8fbfa2;
-  --searchresults-border-color: #33503e;
-  --searchresults-li-bg: #22392b;
-  --search-mark-bg: #2e7d54;
+  --bg: #2a241b;
+  --content-bg: #2e2820;
+  --fg: #ede3ce;
+  --sidebar-bg: #231e16;
+  --sidebar-fg: #e0d5bc;
+  --sidebar-active: #d9b96a;
+  --sidebar-spacer: #231e16;
+  --links: #e3c073;
+  --icons: #b7a67e;
+  --icons-hover: #e3c073;
+  --inline-code-color: #ede3ce;
+  --scrollbar: #4c4330;
+  --theme-popup-bg: #231e16;
+  --theme-popup-border: #4c4330;
+  --theme-hover: #362f22;
+  --quote-bg: #332c1f;
+  --quote-border: #4c4330;
+  --table-border-color: #4c4330;
+  --table-header-bg: #382f22;
+  --table-alternate-bg: #231e16;
+  --searchbar-border-color: #4c4330;
+  --searchbar-bg: #231e16;
+  --searchbar-fg: #ede3ce;
+  --searchbar-shadow-color: #4c4330;
+  --searchresults-header-fg: #b7a67e;
+  --searchresults-border-color: #4c4330;
+  --searchresults-li-bg: #362f22;
+  --search-mark-bg: #8a6d2f;
 }
 
 /* ---------- 平滑主题过渡 ---------- */
