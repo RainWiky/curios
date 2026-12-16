@@ -51,7 +51,7 @@
 
   observe(document);
 
-  /* 咖啡赞助卡片：每页正文末尾注入，收款码位置换成一句话 */
+  /* 咖啡赞助卡片：每页正文末尾注入，Buy Me a Coffee 风格营收按钮 */
   function injectCoffeeCard() {
     var content = document.getElementById("content");
     if (!content || content.querySelector(".buy-coffee")) {
@@ -59,13 +59,20 @@
     }
     var card = document.createElement("div");
     card.className = "buy-coffee";
-    var line = document.createElement("span");
-    line.className = "coffee-line";
-    line.textContent = "buy me a cup of coffee";
+    var btn = document.createElement("span");
+    btn.className = "coffee-btn";
+    btn.innerHTML =
+      '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">' +
+      '<path d="M17 8h1a3 3 0 0 1 0 6h-1v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v3zm-1 2v2h1a1 1 0 0 0 0-2h-1z"/>' +
+      '<path d="M6 12h2M10 12h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/>' +
+      "</svg>";
+    var label = document.createElement("span");
+    label.textContent = "buy me a cup of coffee";
+    btn.appendChild(label);
     var thanks = document.createElement("span");
     thanks.className = "coffee-thanks";
     thanks.textContent = "thank u  have a nice day";
-    card.appendChild(line);
+    card.appendChild(btn);
     card.appendChild(thanks);
     content.appendChild(card);
   }
