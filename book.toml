@@ -1,7 +1,7 @@
 [book]
-title = "探奇 · Scholia"
-authors = ["姜"]
-description = "持续更新的个人学术站点：把跨学科对话中的核心论点提取为可证伪的论文。"
+title = "Scholia"
+authors = ["Wiky"]
+description = "wirklche historie"
 language = "zh"
 src = "src"
 
